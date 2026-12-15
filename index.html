@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>甜蜜日記 Sweet Diary｜韓系簡約手作蛋糕專賣</title>
+    <meta
+      name="description"
+      content="甜蜜日記 Sweet Diary — 韓系簡約手作蛋糕線上購物網站。每一口甜蜜，都是幸福的開始。提供經典鮮奶油蛋糕、客製化訂製與線上預約取貨服務。"
+    />
+    <meta property="og:title" content="甜蜜日記 Sweet Diary｜韓系簡約手作蛋糕專賣" />
+    <meta
+      property="og:description"
+      content="每一口甜蜜，都是幸福的開始。嚴選日本中澤鮮奶油與當季水果，呈現韓系奶油白與淺粉的溫柔質感。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+    <!-- Top Navigation Bar (Strict 3-Zone Contract) -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <!-- Zone 1: Brand Wordmark -->
+        <a href="#home" class="brand-wordmark" data-nav="home">
+          甜蜜日記 Sweet Diary
+        </a>
+
+        <!-- Zone 2: Single-line Navigation Links -->
+        <nav class="main-nav" aria-label="主要導覽">
+          <a href="#home" class="nav-link active" data-nav="home">首頁</a>
+          <a href="#catalog" class="nav-link" data-nav="catalog">精選蛋糕</a>
+          <a href="#customizer" class="nav-link" data-nav="customizer">客製訂製</a>
+          <a href="#story" class="nav-link" data-nav="story">品牌故事</a>
+          <a href="#contact" class="nav-link" data-nav="contact">聯絡我們</a>
+        </nav>
+
+        <!-- Zone 3: Single Primary Action + Mobile Menu Toggle -->
+        <div class="header-actions">
+          <button
+            type="button"
+            class="cart-trigger"
+            id="open-cart-btn"
+            aria-label="開啟購物袋"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span>購物袋</span>
+            <span class="cart-count tabular-nums" id="header-cart-count">0</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="開啟選單"
+            aria-expanded="false"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+        <nav class="mobile-nav-links" aria-label="行動版導覽">
+          <a href="#home" class="mobile-nav-link" data-nav="home">首頁</a>
+          <a href="#catalog" class="mobile-nav-link" data-nav="catalog">精選蛋糕</a>
+          <a href="#customizer" class="mobile-nav-link" data-nav="customizer">客製訂製</a>
+          <a href="#story" class="mobile-nav-link" data-nav="story">品牌故事</a>
+          <a href="#contact" class="mobile-nav-link" data-nav="contact">聯絡我們</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- View: Storefront (Home + Catalog + Story + Contact sections in seamless SPA flow, plus dedicated SPA sub-views) -->
+
+      <!-- 1. Hero Section -->
+      <section class="hero-section" id="home" data-section="home">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal-item">
+            <p class="hero-eyebrow">Seoul Minimalist Patisserie · 台北手作烘焙工坊</p>
+            <h1 class="hero-title">每一口甜蜜，<br />都是幸福的開始。</h1>
+            <p class="hero-lead">
+              甜蜜日記 Sweet Diary 以奶油白與乾燥淺粉描繪生活的溫柔時刻。每日清晨低溫現打日本中澤鮮奶油，減糖 30% 的輕盈配方，為你珍藏值得慶祝的每一天。
+            </p>
+            <div class="hero-cta-row">
+              <a href="#catalog" class="btn btn-primary" data-scroll="catalog">探索精選蛋糕</a>
+              <a href="#customizer" class="btn btn-secondary" data-scroll="customizer">預約客製訂製</a>
+            </div>
+            <div class="hero-meta-line">
+              <span>當日接單新鮮烘焙</span>
+              <span aria-hidden="true">·</span>
+              <span>雙北低溫配送與門市自取</span>
+              <span aria-hidden="true">·</span>
+              <span>免費附贈品牌蠟燭與手寫小卡</span>
+            </div>
+          </div>
+
+          <div class="hero-media reveal-item">
+            <figure class="hero-image-frame">
+              <img
+                src="./images/hero-sweet-diary.jpg"
+                alt="甜蜜日記 Sweet Diary 雙層壓花草莓鮮奶油蛋糕置於暖米色亞麻餐桌"
+                referrerpolicy="no-referrer"
+              />
+              <figcaption class="hero-caption">
+                <span class="caption-title">花語雙層壓花慶典蛋糕</span>
+                <span class="caption-meta tabular-nums">6吋＋4吋雙層 · NT$ 2,680</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 4-Column Storefront Highlights Strip -->
+        <div class="container">
+          <div class="highlights-strip reveal-item">
+            <div class="highlight-item">
+              <span class="highlight-index tabular-nums">01</span>
+              <h2 class="highlight-heading">減糖 30% 輕盈奶霜</h2>
+              <p class="highlight-text">選用日本北海道與中澤鮮奶油，乳香醇厚、入口即化不甜膩。</p>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-index tabular-nums">02</span>
+              <h2 class="highlight-heading">韓系美學擠花工藝</h2>
+              <p class="highlight-text">奶油白、淺粉與燕麥米調色，呈現低飽和的溫柔儀式感。</p>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-index tabular-nums">03</span>
+              <h2 class="highlight-heading">專屬尺寸與祝福刻字</h2>
+              <p class="highlight-text">支援 4 吋便當蛋糕至 8 吋派對蛋糕，客製口味與專屬文字。</p>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-index tabular-nums">04</span>
+              <h2 class="highlight-heading">預約取貨與低溫宅配</h2>
+              <p class="highlight-text">可於線上自選取貨日期與時段，門市自取享免運優惠。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Product Catalog Section -->
+      <section class="catalog-section" id="catalog" data-section="catalog">
+        <div class="container">
+          <div class="section-header-row reveal-item">
+            <div>
+              <p class="section-eyebrow">Signature Collection</p>
+              <h2 class="section-title">精選韓系手作蛋糕</h2>
+            </div>
+
+            <div class="catalog-controls">
+              <div class="filter-tabs" role="tablist" aria-label="蛋糕分類篩選">
+                <button type="button" class="filter-tab active" data-category="all" role="tab" aria-selected="true">全部款式</button>
+                <button type="button" class="filter-tab" data-category="classic" role="tab" aria-selected="false">經典鮮奶油</button>
+                <button type="button" class="filter-tab" data-category="tea" role="tab" aria-selected="false">茶韻與堅果</button>
+                <button type="button" class="filter-tab" data-category="floral" role="tab" aria-selected="false">浪漫花語</button>
+              </div>
+              <div class="search-field">
+                <label for="catalog-search" class="sr-only">搜尋蛋糕名稱或口味</label>
+                <input
+                  type="search"
+                  id="catalog-search"
+                  placeholder="搜尋草莓、伯爵茶、開心果..."
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="product-grid" id="product-grid" aria-live="polite">
+            <!-- Rendered dynamically by js/app.js -->
+          </div>
+          <div class="empty-state" id="catalog-empty" hidden>
+            <p>找不到符合條件的蛋糕款式，試試看其他關鍵字或瀏覽全部系列。</p>
+            <button type="button" class="btn btn-secondary" id="reset-catalog-btn">顯示全部蛋糕</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Custom Cake Studio Section -->
+      <section class="customizer-section" id="customizer" data-section="customizer">
+        <div class="container">
+          <div class="section-header-stack reveal-item">
+            <p class="section-eyebrow">Bespoke Atelier</p>
+            <h2 class="section-title">客製專屬甜點日記</h2>
+            <p class="section-subtitle">
+              自由搭配尺寸、戚風蛋糕體、夾心內餡與奶油抹面色調，寫上想對重要之人說的話，打造獨一無二的紀念日蛋糕。
+            </p>
+          </div>
+
+          <div class="customizer-layout reveal-item">
+            <!-- Left: Live Visual Cake Preview -->
+            <div class="customizer-preview-panel">
+              <div class="preview-stage" id="custom-preview-stage">
+                <div class="cake-svg-wrap" id="custom-cake-svg-wrap">
+                  <!-- Live interactive SVG preview updated by JS -->
+                </div>
+                <div class="preview-message-plate" id="preview-message-plate">
+                  <span id="preview-message-text">Happy Birthday</span>
+                </div>
+              </div>
+
+              <div class="preview-summary-list">
+                <div class="summary-row">
+                  <span class="summary-label">選擇規格</span>
+                  <span class="summary-value" id="summary-size-label">6吋 經典分享（4–6人）</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">蛋糕體</span>
+                  <span class="summary-value" id="summary-sponge-label">原味香草戚風</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">夾心內餡</span>
+                  <span class="summary-value" id="summary-filling-label">新鮮草莓奶霜</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">抹面色調</span>
+                  <span class="summary-value" id="summary-color-label">奶油白 Ivory Cream</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Customizer Configuration Form -->
+            <form class="customizer-form" id="customizer-form">
+              <div class="form-group">
+                <label class="group-label">01. 選擇蛋糕尺寸</label>
+                <div class="option-grid option-grid-3" id="custom-size-options">
+                  <button type="button" class="option-card" data-size="4吋便當" data-price="880">
+                    <span class="option-title">4吋 韓系便當</span>
+                    <span class="option-meta tabular-nums">1–2人 · NT$ 880</span>
+                  </button>
+                  <button type="button" class="option-card active" data-size="6吋" data-price="1280">
+                    <span class="option-title">6吋 經典分享</span>
+                    <span class="option-meta tabular-nums">4–6人 · NT$ 1,280</span>
+                  </button>
+                  <button type="button" class="option-card" data-size="8吋" data-price="1880">
+                    <span class="option-title">8吋 派對聚會</span>
+                    <span class="option-meta tabular-nums">8–10人 · NT$ 1,880</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="group-label">02. 選擇戚風蛋糕體</label>
+                <div class="option-grid option-grid-2" id="custom-sponge-options">
+                  <button type="button" class="option-card active" data-sponge="原味香草戚風" data-price="0">
+                    <span class="option-title">原味香草戚風</span>
+                    <span class="option-meta tabular-nums">含馬達加斯加香草籽 · 標準</span>
+                  </button>
+                  <button type="button" class="option-card" data-sponge="伯爵紅茶戚風" data-price="80">
+                    <span class="option-title">伯爵紅茶戚風</span>
+                    <span class="option-meta tabular-nums">英國皇家茶葉現磨 · +NT$ 80</span>
+                  </button>
+                  <button type="button" class="option-card" data-sponge="法芙娜可可戚風" data-price="100">
+                    <span class="option-title">法芙娜可可戚風</span>
+                    <span class="option-meta tabular-nums">70% 濃醇苦甜可可 · +NT$ 100</span>
+                  </button>
+                  <button type="button" class="option-card" data-sponge="宇治抹茶戚風" data-price="120">
+                    <span class="option-title">宇治抹茶戚風</span>
+                    <span class="option-meta tabular-nums">京都小山園若竹抹茶 · +NT$ 120</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="group-label">03. 選擇夾心內餡</label>
+                <div class="option-grid option-grid-2" id="custom-filling-options">
+                  <button type="button" class="option-card active" data-filling="新鮮草莓奶霜" data-price="0">
+                    <span class="option-title">新鮮草莓奶霜</span>
+                    <span class="option-meta tabular-nums">酸甜果粒與輕盈香緹 · 標準</span>
+                  </button>
+                  <button type="button" class="option-card" data-filling="蜂蜜柚子優格" data-price="60">
+                    <span class="option-title">蜂蜜柚子優格</span>
+                    <span class="option-meta tabular-nums">清新柑橘果醬夾層 · +NT$ 60</span>
+                  </button>
+                  <button type="button" class="option-card" data-filling="覆盆子玫瑰庫利" data-price="100">
+                    <span class="option-title">覆盆子玫瑰庫利</span>
+                    <span class="option-meta tabular-nums">果酸平衡花香 · +NT$ 100</span>
+                  </button>
+                  <button type="button" class="option-card" data-filling="海鹽焦糖布丁" data-price="80">
+                    <span class="option-title">海鹽焦糖布丁</span>
+                    <span class="option-meta tabular-nums">滑嫩手工烤布丁 · +NT$ 80</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="group-label">04. 韓系抹面色調</label>
+                <div class="swatch-row" id="custom-color-options">
+                  <button type="button" class="swatch-btn active" data-color="奶油白" data-hex="#FAF5EC" data-accent="#E8DCCB">
+                    <span class="swatch-dot" style="background-color: #FAF5EC;"></span>
+                    <span>奶油白</span>
+                  </button>
+                  <button type="button" class="swatch-btn" data-color="乾燥淺粉" data-hex="#F3DCDF" data-accent="#DBAAB0">
+                    <span class="swatch-dot" style="background-color: #F3DCDF;"></span>
+                    <span>乾燥淺粉</span>
+                  </button>
+                  <button type="button" class="swatch-btn" data-color="燕麥米色" data-hex="#EDE3D5" data-accent="#D1BFA7">
+                    <span class="swatch-dot" style="background-color: #EDE3D5;"></span>
+                    <span>燕麥米色</span>
+                  </button>
+                  <button type="button" class="swatch-btn" data-color="鼠尾草綠" data-hex="#DCE5D7" data-accent="#B5C4AE">
+                    <span class="swatch-dot" style="background-color: #DCE5D7;"></span>
+                    <span>鼠尾草綠</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="group-label" for="custom-message-input">05. 蛋糕手寫祝福文字（選填，最多 24 字）</label>
+                <input
+                  type="text"
+                  id="custom-message-input"
+                  class="text-input"
+                  maxlength="24"
+                  value="Happy Birthday"
+                  placeholder="例如：Happy Birthday、每天都要快樂"
+                />
+                <p class="field-hint">免費提供手寫朱古力字體或韓系手寫插牌，將依您選擇的色調搭配。</p>
+              </div>
+
+              <div class="customizer-footer">
+                <div class="customizer-price-box">
+                  <span class="price-caption">客製總金額</span>
+                  <span class="price-total tabular-nums" id="custom-total-price">NT$ 1,280</span>
+                </div>
+                <button type="submit" class="btn btn-primary">加入購物袋</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Brand Story Section -->
+      <section class="story-section" id="story" data-section="story">
+        <div class="container story-grid reveal-item">
+          <div class="story-image-column">
+            <div class="story-photo-card">
+              <img
+                src="./images/cake-blush-rose-lychee.jpg"
+                alt="粉櫻荔枝玫瑰花邊蛋糕呈現溫柔韓系擠花細節"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="story-quote-block">
+              <p class="story-quote">「甜點不該只是高糖分的負擔，而是一頁頁溫柔記錄幸福的日記。」</p>
+              <p class="story-quote-author">—— 甜蜜日記創辦人兼主廚 林柔安（Rou-An Lin）</p>
+            </div>
+          </div>
+
+          <div class="story-content-column">
+            <p class="section-eyebrow">Our Philosophy</p>
+            <h2 class="section-title">寫給日常的溫柔情書</h2>
+            <div class="story-prose">
+              <p>
+                「甜蜜日記 Sweet Diary」創立於台北大安區的靜謐巷弄。主廚曾在首爾延南洞甜點工作室進修，深深著迷於韓系蛋糕獨有的奶油留白、溫潤莫蘭迪色澤，以及細膩如雲朵般的鮮奶油質地。
+              </p>
+              <p>
+                我們堅持不囤放冷凍成品，每顆蛋糕都在預訂日期前 24 小時內手工烤製與抹面。以日本中澤鮮奶油取代厚重植物性奶油，並減少 30% 精緻砂糖比例，讓長輩與孩童都能輕鬆享受純粹乳香與當季水果的自然甜味。
+              </p>
+            </div>
+
+            <div class="story-pillars">
+              <div class="pillar-item">
+                <h3 class="pillar-title">低溫發酵與自然食材</h3>
+                <p class="pillar-desc">嚴選法國依思尼無鹽發酵奶油、台灣友善農法雞蛋與小農直送鮮果。</p>
+              </div>
+              <div class="pillar-item">
+                <h3 class="pillar-title">手工訂製的節奏美學</h3>
+                <p class="pillar-desc">從抹面肌理、鮮花配置到祝福小卡的字跡，皆為每一位收禮人量身雕琢。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Contact & Order Lookup Section -->
+      <section class="contact-section" id="contact" data-section="contact">
+        <div class="container contact-grid reveal-item">
+          <div class="contact-info-panel">
+            <p class="section-eyebrow">Visit &amp; Contact</p>
+            <h2 class="section-title">門市資訊與聯絡我們</h2>
+            <p class="contact-intro">
+              歡迎預約門市自取，或針對婚禮喜餅、企業茶會、多層客製蛋糕與我們聯繫討論細節。
+            </p>
+
+            <dl class="atelier-details">
+              <div class="detail-row">
+                <dt>烘焙工坊地址</dt>
+                <dd>台北市大安區敦化南路一段 161 巷 28 號 1 樓</dd>
+              </div>
+              <div class="detail-row">
+                <dt>取貨與營業時間</dt>
+                <dd>週二至週日 11:00 – 20:00（每週一公休）</dd>
+              </div>
+              <div class="detail-row">
+                <dt>訂購諮詢專線</dt>
+                <dd class="tabular-nums">(02) 2771-8892</dd>
+              </div>
+              <div class="detail-row">
+                <dt>客服信箱</dt>
+                <dd>hello@sweetdiary.tw</dd>
+              </div>
+            </dl>
+
+            <!-- Recent Order Lookup Box -->
+            <div class="order-history-box" id="order-history-box">
+              <h3 class="history-title">近期線上訂購紀錄</h3>
+              <div id="order-history-list" class="history-list">
+                <p class="history-empty">尚未有完成的訂單紀錄。完成模擬結帳後，您的訂單憑證將保存於此。</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <h3 class="form-panel-title">線上留言與活動訂製諮詢</h3>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="contact-name" class="group-label">您的稱呼</label>
+                <input type="text" id="contact-name" class="text-input" required placeholder="例如：陳小姐" />
+              </div>
+              <div class="form-group">
+                <label for="contact-phone" class="group-label">聯絡電話</label>
+                <input type="tel" id="contact-phone" class="text-input" required placeholder="0912-345-678" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contact-email" class="group-label">電子信箱</label>
+              <input type="email" id="contact-email" class="text-input" required placeholder="name@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="contact-topic" class="group-label">諮詢項目</label>
+              <select id="contact-topic" class="text-input">
+                <option value="婚禮 / 週年雙層蛋糕">婚禮 / 週年雙層蛋糕</option>
+                <option value="生日客製設計">生日客製設計</option>
+                <option value="企業下午茶 / 大量訂購">企業下午茶 / 大量訂購</option>
+                <option value="訂單異動與其他問題">訂單異動與其他問題</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contact-message" class="group-label">訊息內容與預計取貨日期</label>
+              <textarea id="contact-message" class="text-input textarea-input" rows="4" required placeholder="請告訴我們您期望的風格、口味偏好或活動日期..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">送出諮詢訊息</button>
+            <div class="form-feedback" id="contact-feedback" hidden></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-logo">甜蜜日記 Sweet Diary</span>
+          <p class="footer-slogan">每一口甜蜜，都是幸福的開始。</p>
+        </div>
+        <div class="footer-links">
+          <a href="#home" data-scroll="home">首頁</a>
+          <a href="#catalog" data-scroll="catalog">精選蛋糕</a>
+          <a href="#customizer" data-scroll="customizer">客製訂製</a>
+          <a href="#story" data-scroll="story">品牌故事</a>
+          <a href="#contact" data-scroll="contact">聯絡我們</a>
+        </div>
+        <p class="footer-copy">© 2026 甜蜜日記 Sweet Diary Patisserie. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-backdrop" id="product-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+      <div class="modal-dialog product-modal-dialog">
+        <button type="button" class="modal-close" id="close-product-modal" aria-label="關閉視窗">×</button>
+        <div class="product-modal-grid">
+          <div class="product-modal-media">
+            <img id="modal-product-img" src="" alt="" referrerpolicy="no-referrer" />
+          </div>
+          <div class="product-modal-info">
+            <p class="modal-eyebrow" id="modal-product-category"></p>
+            <h2 class="modal-title" id="modal-product-title"></h2>
+            <p class="modal-price tabular-nums" id="modal-product-price"></p>
+            <p class="modal-desc" id="modal-product-desc"></p>
+
+            <div class="modal-spec-box">
+              <div class="spec-line">
+                <span class="spec-label">主要風味</span>
+                <span class="spec-val" id="modal-product-flavor"></span>
+              </div>
+              <div class="spec-line">
+                <span class="spec-label">保存建議</span>
+                <span class="spec-val">冷藏 0–4°C 保存，建議 2 日內享用完畢</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="group-label">選擇尺寸</label>
+              <div class="size-selector" id="modal-size-selector"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="group-label" for="modal-card-note">免費附贈手寫祝福小卡（選填）</label>
+              <input
+                type="text"
+                id="modal-card-note"
+                class="text-input"
+                maxlength="40"
+                placeholder="輸入想寫在卡片上的祝福語"
+              />
+            </div>
+
+            <div class="modal-action-row">
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" id="modal-qty-minus" aria-label="減少數量">−</button>
+                <span class="qty-val tabular-nums" id="modal-qty-val">1</span>
+                <button type="button" class="qty-btn" id="modal-qty-plus" aria-label="增加數量">+</button>
+              </div>
+              <button type="button" class="btn btn-primary flex-1" id="modal-add-cart-btn">加入購物袋</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide-Over Cart Drawer -->
+    <div class="drawer-backdrop" id="cart-drawer-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" hidden aria-label="購物袋" role="dialog" aria-modal="true">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title">我的購物袋</h2>
+          <p class="drawer-subtitle" id="drawer-shipping-hint">門市自取免運 · 宅配滿 NT$ 2,500 免運費</p>
+        </div>
+        <button type="button" class="modal-close" id="close-cart-btn" aria-label="關閉購物袋">×</button>
+      </div>
+
+      <div class="drawer-body" id="cart-items-container">
+        <!-- Rendered by js/app.js -->
+      </div>
+
+      <div class="drawer-footer" id="cart-drawer-footer">
+        <div class="subtotal-row">
+          <span>商品小計</span>
+          <span class="subtotal-amount tabular-nums" id="cart-subtotal">NT$ 0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" id="proceed-checkout-btn">前往線上訂購與結帳</button>
+      </div>
+    </aside>
+
+    <!-- Online Order & Checkout Modal -->
+    <div class="modal-backdrop" id="checkout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+      <div class="modal-dialog checkout-modal-dialog">
+        <button type="button" class="modal-close" id="close-checkout-modal" aria-label="關閉訂購視窗">×</button>
+
+        <!-- Step 1: Checkout Form -->
+        <div id="checkout-form-view">
+          <div class="checkout-header">
+            <p class="section-eyebrow">Online Reservation &amp; Checkout</p>
+            <h2 class="modal-title" id="checkout-modal-title">線上訂購與取貨預約</h2>
+          </div>
+
+          <form id="checkout-form" class="checkout-grid">
+            <div class="checkout-fields">
+              <div class="form-group">
+                <label class="group-label">取貨方式</label>
+                <div class="option-grid option-grid-2" id="delivery-method-options">
+                  <button type="button" class="option-card active" data-delivery="pickup">
+                    <span class="option-title">門市預約自取</span>
+                    <span class="option-meta">大安工坊自取 · 免運費</span>
+                  </button>
+                  <button type="button" class="option-card" data-delivery="delivery">
+                    <span class="option-title">雙北低溫專車配送</span>
+                    <span class="option-meta tabular-nums">未滿 NT$ 2,500 收取 NT$ 180</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="pickup-date" class="group-label">預約取貨 / 到貨日期</label>
+                  <input type="date" id="pickup-date" class="text-input" required />
+                </div>
+                <div class="form-group">
+                  <label for="pickup-time" class="group-label">預約時段</label>
+                  <select id="pickup-time" class="text-input" required>
+                    <option value="11:00 - 13:00">11:00 - 13:00</option>
+                    <option value="14:00 - 16:00" selected>14:00 - 16:00</option>
+                    <option value="16:30 - 18:30">16:30 - 18:30</option>
+                    <option value="18:30 - 20:00">18:30 - 20:00</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="customer-name" class="group-label">訂購人姓名</label>
+                  <input type="text" id="customer-name" class="text-input" required placeholder="請輸入真實姓名" />
+                </div>
+                <div class="form-group">
+                  <label for="customer-phone" class="group-label">聯絡手機</label>
+                  <input type="tel" id="customer-phone" class="text-input" required placeholder="0912-345-678" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="customer-email" class="group-label">電子信箱（接收訂單確認函）</label>
+                <input type="email" id="customer-email" class="text-input" required placeholder="you@example.com" />
+              </div>
+
+              <div class="form-group" id="delivery-address-group" hidden>
+                <label for="customer-address" class="group-label">配送地址（限雙北地區）</label>
+                <input type="text" id="customer-address" class="text-input" placeholder="請輸入完整配送地址與樓層" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="payment-method" class="group-label">模擬付款方式</label>
+                  <select id="payment-method" class="text-input">
+                    <option value="信用卡線上付款">信用卡線上付款</option>
+                    <option value="LINE Pay 行動支付">LINE Pay 行動支付</option>
+                    <option value="門市取貨付款">門市取貨付款</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="candle-choice" class="group-label">蠟燭配件需求</label>
+                  <select id="candle-choice" class="text-input">
+                    <option value="韓系細長蠟燭 1 組">韓系細長蠟燭 1 組（免費）</option>
+                    <option value="單支問號蠟燭">單支問號蠟燭（免費）</option>
+                    <option value="不需要蠟燭">不需要蠟燭</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="order-note" class="group-label">訂單備註</label>
+                <input type="text" id="order-note" class="text-input" placeholder="餐具份數、過敏原或慶祝細節備註" />
+              </div>
+            </div>
+
+            <div class="checkout-summary-card">
+              <h3 class="summary-card-title">訂單明細</h3>
+              <div class="checkout-items-list" id="checkout-items-list"></div>
+              <div class="checkout-totals">
+                <div class="total-line">
+                  <span>商品小計</span>
+                  <span class="tabular-nums" id="checkout-subtotal">NT$ 0</span>
+                </div>
+                <div class="total-line">
+                  <span>配送費用</span>
+                  <span class="tabular-nums" id="checkout-shipping">NT$ 0</span>
+                </div>
+                <div class="total-line grand-total">
+                  <span>應付總金額</span>
+                  <span class="tabular-nums" id="checkout-grand-total">NT$ 0</span>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">確認送出訂單（模擬結帳）</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 2: Order Confirmation Receipt -->
+        <div id="order-confirmation-view" hidden class="confirmation-view">
+          <div class="confirmation-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <p class="section-eyebrow">Order Confirmed</p>
+          <h2 class="modal-title">感謝您的預訂，甜蜜日記已收到訂單</h2>
+          <p class="confirmation-lead">
+            我們將於您預約的日期前 24 小時新鮮製作。訂單確認明細已保留於您的瀏覽器紀錄中。
+          </p>
+
+          <div class="receipt-card" id="confirmation-receipt">
+            <!-- Rendered by js/app.js -->
+          </div>
+
+          <div class="confirmation-actions">
+            <button type="button" class="btn btn-primary" id="finish-order-btn">返回首頁繼續瀏覽</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Toast Feedback -->
+    <div class="toast-notification" id="toast-notification" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

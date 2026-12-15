@@ -1,0 +1,6 @@
+{
+  "name": "甜蜜日記 Sweet Diary",
+  "description": "韓系簡約手作蛋糕線上購物網站，提供經典鮮奶油蛋糕、客製化訂製與線上預約取貨服務。每一口甜蜜，都是幸福的開始。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
