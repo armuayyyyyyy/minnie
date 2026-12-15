@@ -5,8 +5,84 @@
 
 const STORAGE_CART_KEY = "sweet_diary_cart_v1";
 const STORAGE_ORDERS_KEY = "sweet_diary_orders_v1";
+const STORAGE_REVIEWS_KEY = "sweet_diary_reviews_v1";
 const FREE_SHIPPING_THRESHOLD = 2500;
 const DELIVERY_FEE = 180;
+
+const SEED_REVIEWS = [
+  {
+    id: "rev-1",
+    author: "林語晨",
+    product: "粉櫻荔枝玫瑰花邊蛋糕",
+    occasion: "anniversary",
+    occasionLabel: "週年與婚禮",
+    rating: 5,
+    date: "2026.12",
+    channel: "大安工坊門市自取",
+    comment:
+      "為了三週年紀念日預訂了 6 吋粉櫻荔枝玫瑰，實品奶油色調比照片更溫柔！荔枝凍搭配微酸覆盆子完全不甜膩，平常不愛吃鮮奶油的男友也把整塊吃光。"
+  },
+  {
+    id: "rev-2",
+    author: "陳柏翰",
+    product: "伯爵無花果茶韻戚風",
+    occasion: "birthday",
+    occasionLabel: "生日慶生",
+    rating: 5,
+    date: "2026.11",
+    channel: "雙北低溫專車配送",
+    comment:
+      "買給媽媽慶生的伯爵無花果口味，一打開盒子就聞到淡雅佛手柑茶香。減糖配方讓長輩吃起來毫無負擔，低溫專車準時送達、抹面依然完美無缺。"
+  },
+  {
+    id: "rev-3",
+    author: "張舒涵",
+    product: "客製化專屬手作蛋糕",
+    occasion: "custom",
+    occasionLabel: "客製化訂製",
+    rating: 5,
+    date: "2026.11",
+    channel: "大安工坊門市自取",
+    comment:
+      "用線上客製選了 6 吋乾燥淺粉搭配海鹽焦糖布丁內餡，還請師傅寫上韓文生日祝福。預覽圖跟實品幾乎一模一樣，朋友一看到蛋糕就驚呼拍了十幾張照片！"
+  },
+  {
+    id: "rev-4",
+    author: "吳宜蓁",
+    product: "初雪草莓洋甘菊鮮奶油蛋糕",
+    occasion: "birthday",
+    occasionLabel: "生日慶生",
+    rating: 5,
+    date: "2026.10",
+    channel: "大安工坊門市自取",
+    comment:
+      "中澤鮮奶油的質地像雲朵一樣輕盈，大湖草莓顆顆飽滿多汁。店家附贈的韓系細長蠟燭與手寫小卡很有儀式感，已經是今年第二次回購甜蜜日記了。"
+  },
+  {
+    id: "rev-5",
+    author: "黃建銘",
+    product: "花語雙層壓花慶典蛋糕",
+    occasion: "anniversary",
+    occasionLabel: "週年與婚禮",
+    rating: 5,
+    date: "2026.10",
+    channel: "雙北低溫專車配送",
+    comment:
+      "家宴小型訂婚派對訂了 6+4 吋雙層壓花蛋糕，食用花瓣的配色非常高雅，現場賓客都一直問是哪一家甜點店，切分給 12 個人份量剛剛好。"
+  },
+  {
+    id: "rev-6",
+    author: "周品妍",
+    product: "靜岡抹茶開心果雙重奏",
+    occasion: "custom",
+    occasionLabel: "客製化訂製",
+    rating: 5,
+    date: "2026.09",
+    channel: "大安工坊門市自取",
+    comment:
+      "身為抹茶控原本很怕太甜，但這款把宇治抹茶微苦回甘和西西里開心果的堅果香氣融合得極好，上層的香烤碎開心果增添很多口感層次。"
+  }
+];
 
 const PRODUCTS = [
   {
@@ -106,8 +182,11 @@ const PRODUCTS = [
 const state = {
   activeCategory: "all",
   searchQuery: "",
+  activeReviewFilter: "all",
+  selectedReviewRating: 5,
   cart: loadFromStorage(STORAGE_CART_KEY, []),
   orders: loadFromStorage(STORAGE_ORDERS_KEY, []),
+  userReviews: loadFromStorage(STORAGE_REVIEWS_KEY, []),
   modalProduct: null,
   modalSizeIdx: 0,
   modalQty: 1,
@@ -553,6 +632,53 @@ function renderOrderHistory() {
 }
 
 /* =========================================================
+   Customer Reviews & Diary Sharing
+   ========================================================= */
+function renderStarsMarkup(rating) {
+  const starSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+  return starSvg.repeat(Math.max(1, Math.min(5, rating)));
+}
+
+function renderReviews() {
+  const grid = document.getElementById("reviews-grid");
+  const countEl = document.getElementById("reviews-total-count");
+  if (!grid) return;
+
+  const allReviews = [...state.userReviews, ...SEED_REVIEWS];
+  if (countEl) {
+    countEl.textContent = String(328 + state.userReviews.length);
+  }
+
+  const filtered = allReviews.filter(
+    (rev) => state.activeReviewFilter === "all" || rev.occasion === state.activeReviewFilter
+  );
+
+  grid.innerHTML = filtered
+    .map(
+      (rev) => `
+      <article class="review-card">
+        <div>
+          <div class="review-card-top">
+            <div class="review-stars" aria-label="評分 ${rev.rating} 顆星">
+              ${renderStarsMarkup(rev.rating)}
+              <span class="review-score-num tabular-nums">${Number(rev.rating).toFixed(1)}</span>
+            </div>
+            <span class="review-date tabular-nums">${escapeHtml(rev.date)}</span>
+          </div>
+          <p class="review-item-meta">${escapeHtml(rev.product)} · ${escapeHtml(rev.occasionLabel)}</p>
+        </div>
+        <p class="review-quote">「${escapeHtml(rev.comment)}」</p>
+        <div class="review-author-row">
+          <span class="review-author-name">${escapeHtml(rev.author)}</span>
+          <span class="review-author-channel">${escapeHtml(rev.channel)}</span>
+        </div>
+      </article>
+    `
+    )
+    .join("");
+}
+
+/* =========================================================
    Navigation & Scroll Reveal
    ========================================================= */
 function setupRevealAnimations() {
@@ -921,6 +1047,87 @@ function bindEvents() {
     showToast("諮詢訊息已成功送出");
   });
 
+  // Reviews Filter, Toggle & Submission
+  document.querySelectorAll(".review-filter-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".review-filter-tab").forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      state.activeReviewFilter = tab.dataset.reviewFilter || "all";
+      renderReviews();
+    });
+  });
+
+  const toggleReviewBtn = document.getElementById("toggle-review-form-btn");
+  const reviewComposer = document.getElementById("review-composer-form");
+  const cancelReviewBtn = document.getElementById("cancel-review-btn");
+
+  toggleReviewBtn?.addEventListener("click", () => {
+    const isHidden = reviewComposer.hidden;
+    reviewComposer.hidden = !isHidden;
+    toggleReviewBtn.setAttribute("aria-expanded", String(isHidden));
+  });
+
+  cancelReviewBtn?.addEventListener("click", () => {
+    reviewComposer.hidden = true;
+    toggleReviewBtn?.setAttribute("aria-expanded", "false");
+  });
+
+  document.getElementById("review-rating-picker")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-rating]");
+    if (!btn) return;
+    state.selectedReviewRating = Number(btn.dataset.rating);
+    document.querySelectorAll("#review-rating-picker .rating-star-btn").forEach((b) => {
+      const isActive = b === btn;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-pressed", String(isActive));
+    });
+  });
+
+  reviewComposer?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const occasionSelect = document.getElementById("review-occasion");
+    const occasionValue = occasionSelect.value;
+    const occasionLabel = occasionSelect.options[occasionSelect.selectedIndex].text;
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}`;
+
+    const newReview = {
+      id: `rev-${Date.now()}`,
+      author: document.getElementById("review-author").value.trim(),
+      product: document.getElementById("review-product").value,
+      occasion: occasionValue,
+      occasionLabel,
+      rating: state.selectedReviewRating,
+      date: dateStr,
+      channel: document.getElementById("review-pickup-type").value,
+      comment: document.getElementById("review-content").value.trim()
+    };
+
+    state.userReviews.unshift(newReview);
+    saveToStorage(STORAGE_REVIEWS_KEY, state.userReviews);
+    state.activeReviewFilter = "all";
+    document.querySelectorAll(".review-filter-tab").forEach((t) => {
+      const isAll = t.dataset.reviewFilter === "all";
+      t.classList.toggle("active", isAll);
+      t.setAttribute("aria-selected", String(isAll));
+    });
+    renderReviews();
+    e.target.reset();
+    state.selectedReviewRating = 5;
+    document.querySelectorAll("#review-rating-picker .rating-star-btn").forEach((b) => {
+      const isFive = b.dataset.rating === "5";
+      b.classList.toggle("active", isFive);
+      b.setAttribute("aria-pressed", String(isFive));
+    });
+    reviewComposer.hidden = true;
+    toggleReviewBtn?.setAttribute("aria-expanded", "false");
+    showToast("感謝您的好評分享，已張貼至甜蜜日記分享牆");
+  });
+
   // Escape key closes overlays
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
@@ -939,6 +1146,7 @@ function init() {
   updateCustomizerPreview();
   updateCartUI();
   renderOrderHistory();
+  renderReviews();
   bindEvents();
   setupRevealAnimations();
   setupScrollSpy();

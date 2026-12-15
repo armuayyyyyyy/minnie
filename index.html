@@ -409,7 +409,111 @@
         </div>
       </section>
 
-      <!-- 5. Contact & Order Lookup Section -->
+      <!-- 5. Customer Reviews & Sweet Diary Sharing Section -->
+      <section class="reviews-section" id="reviews" data-section="reviews">
+        <div class="container">
+          <div class="section-header-row reveal-item">
+            <div>
+              <p class="section-eyebrow">Sweet Moments &amp; Reviews</p>
+              <h2 class="section-title">顧客真實好評與甜點日記分享</h2>
+              <div class="reviews-metrics-line">
+                <span>綜合評分 <strong class="tabular-nums" id="reviews-avg-score">4.9 / 5.0</strong></span>
+                <span aria-hidden="true">·</span>
+                <span>累計 <strong class="tabular-nums" id="reviews-total-count">328</strong> 則真實評價</span>
+                <span aria-hidden="true">·</span>
+                <span><strong class="tabular-nums">98%</strong> 顧客願意再次回購</span>
+              </div>
+            </div>
+
+            <div class="reviews-controls">
+              <div class="filter-tabs" role="tablist" aria-label="評價場合篩選">
+                <button type="button" class="review-filter-tab active" data-review-filter="all" role="tab" aria-selected="true">全部心得</button>
+                <button type="button" class="review-filter-tab" data-review-filter="birthday" role="tab" aria-selected="false">生日慶生</button>
+                <button type="button" class="review-filter-tab" data-review-filter="anniversary" role="tab" aria-selected="false">週年與婚禮</button>
+                <button type="button" class="review-filter-tab" data-review-filter="custom" role="tab" aria-selected="false">客製化訂製</button>
+              </div>
+              <button type="button" class="btn btn-secondary" id="toggle-review-form-btn" aria-expanded="false">
+                寫下我的甜點日記
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Review Submission Form -->
+          <form class="review-composer" id="review-composer-form" hidden>
+            <div class="review-composer-head">
+              <h3 class="form-panel-title">分享您的甜蜜開箱心得</h3>
+              <p class="field-hint">發表後將即時顯示於本頁顧客好評牆，為更多甜點愛好者提供參考。</p>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="review-author" class="group-label">您的稱呼</label>
+                <input type="text" id="review-author" class="text-input" required maxlength="20" placeholder="例如：許小姐" />
+              </div>
+              <div class="form-group">
+                <label for="review-product" class="group-label">購買蛋糕款式</label>
+                <select id="review-product" class="text-input">
+                  <option value="初雪草莓洋甘菊鮮奶油蛋糕">初雪草莓洋甘菊鮮奶油蛋糕</option>
+                  <option value="伯爵無花果茶韻戚風">伯爵無花果茶韻戚風</option>
+                  <option value="粉櫻荔枝玫瑰花邊蛋糕">粉櫻荔枝玫瑰花邊蛋糕</option>
+                  <option value="靜岡抹茶開心果雙重奏">靜岡抹茶開心果雙重奏</option>
+                  <option value="蜜柚檸檬洋甘菊優格蛋糕">蜜柚檸檬洋甘菊優格蛋糕</option>
+                  <option value="花語雙層壓花慶典蛋糕">花語雙層壓花慶典蛋糕</option>
+                  <option value="客製化專屬手作蛋糕">客製化專屬手作蛋糕</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="review-occasion" class="group-label">慶祝場合</label>
+                <select id="review-occasion" class="text-input">
+                  <option value="birthday">生日慶生</option>
+                  <option value="anniversary">週年與婚禮</option>
+                  <option value="custom">客製化訂製</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <span class="group-label">整體滿意度評分</span>
+                <div class="rating-picker" id="review-rating-picker" role="radiogroup" aria-label="選擇評分星等">
+                  <button type="button" class="rating-star-btn active" data-rating="5" aria-pressed="true">5 星</button>
+                  <button type="button" class="rating-star-btn" data-rating="4" aria-pressed="false">4 星</button>
+                  <button type="button" class="rating-star-btn" data-rating="3" aria-pressed="false">3 星</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="review-pickup-type" class="group-label">取貨方式</label>
+                <select id="review-pickup-type" class="text-input">
+                  <option value="大安工坊門市自取">大安工坊門市自取</option>
+                  <option value="雙北低溫專車配送">雙北低溫專車配送</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="review-content" class="group-label">口感與訂購體驗分享</label>
+              <textarea
+                id="review-content"
+                class="text-input textarea-input"
+                rows="3"
+                required
+                maxlength="200"
+                placeholder="分享蛋糕口味、甜度、外觀質感或親友收到時的驚喜時刻..."
+              ></textarea>
+            </div>
+
+            <div class="review-composer-actions">
+              <button type="button" class="btn btn-secondary" id="cancel-review-btn">取消</button>
+              <button type="submit" class="btn btn-primary">送出分享心得</button>
+            </div>
+          </form>
+
+          <div class="reviews-grid reveal-item" id="reviews-grid" aria-live="polite">
+            <!-- Rendered dynamically by js/app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Contact & Order Lookup Section -->
       <section class="contact-section" id="contact" data-section="contact">
         <div class="container contact-grid reveal-item">
           <div class="contact-info-panel">
